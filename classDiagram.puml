@@ -1,0 +1,41 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome false
+
+title Strategy Design Pattern - Logger
+
+interface LogStrategy {
+    + writeLog(msg: String): void
+}
+
+class ConsoleLogStrategy {
+    + writeLog(msg: String): void
+}
+
+class FileLogStrategy {
+    - filePath: String
+    + FileLogStrategy(filePath: String)
+    + writeLog(msg: String): void
+}
+
+class LogManager {
+    - strategy: LogStrategy
+    + LogManager(strategy: LogStrategy)
+    + setStrategy(strategy: LogStrategy): void
+    + getStrategy(): LogStrategy
+    + log(msg: String): void
+}
+
+class App {
+    + writeConsoleLog(msg: String): void
+    + writeFileLog(filePath: String, msg: String): void
+}
+
+App --> LogManager
+LogManager o--> LogStrategy
+LogStrategy <|.. ConsoleLogStrategy
+LogStrategy <|.. FileLogStrategy
+App ..> ConsoleLogStrategy
+App ..> FileLogStrategy
+
+@enduml
